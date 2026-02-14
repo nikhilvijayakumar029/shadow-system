@@ -1,0 +1,134 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: black;
+    color: #00f2ff;
+    overflow-x: hidden;
+}
+
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    text-align: center;
+    border: 2px solid #00f2ff;
+    padding: 30px;
+    box-shadow: 0 0 20px #00f2ff;
+}
+
+input, button {
+    padding: 10px;
+    margin: 10px;
+    background: black;
+    border: 1px solid #00f2ff;
+    color: white;
+}
+
+button:hover {
+    background: #00f2ff;
+    color: black;
+}
+
+.panel {
+    border: 1px solid #00f2ff;
+    padding: 15px;
+    margin: 20px;
+    box-shadow: 0 0 15px #00f2ff;
+}
+
+.xp-bar {
+    width: 100%;
+    height: 20px;
+    border: 1px solid #00f2ff;
+}
+
+#xpFill {
+    height: 100%;
+    width: 0%;
+    background: #00f2ff;
+}
+
+/* Effects */
+.level-up {
+    display: none;
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    text-shadow: 0 0 20px #00f2ff;
+}
+
+#lightningFlash {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.shake {
+    animation: screenShake 0.4s;
+}
+
+@keyframes screenShake {
+    20% { transform: translate(-10px, 5px); }
+    40% { transform: translate(10px, -5px); }
+    60% { transform: translate(-8px, 3px); }
+    80% { transform: translate(8px, -3px); }
+}
+
+.rank-evolve {
+    animation: rankTransform 1s ease;
+}
+
+@keyframes rankTransform {
+    50% { transform: scale(1.5); color: white; }
+}
+
+.awakened {
+    background: radial-gradient(circle at center, #000000 40%, #001a1a 100%);
+}
+
+.aura {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0,242,255,0.2), transparent 70%);
+    animation: auraPulse 3s infinite alternate;
+    z-index: -3;
+}
+
+@keyframes auraPulse {
+    to { opacity: 0.7; transform: scale(1.1); }
+}
+
+.monarch-wings {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0,242,255,0.2), transparent 70%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: 1s;
+    z-index: -2;
+}
+
+.awakened .monarch-wings {
+    opacity: 1;
+}
+
+#particles, #explosionCanvas {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+

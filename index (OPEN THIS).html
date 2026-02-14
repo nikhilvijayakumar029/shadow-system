@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shadow System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+<div class="login-box">
+    <h1>SHADOW SYSTEM</h1>
+    <p>Enter Hunter Name</p>
+    <input type="text" id="username" placeholder="Your Name">
+    <button onclick="enterSystem()">Enter System</button>
+</div>
+
+<script>
+function enterSystem() {
+    let name = document.getElementById("username").value;
+    if (name !== "") {
+        localStorage.setItem("hunterName", name);
+        window.location.href = "dashboard.html";
+    }
+}
+</script>
+
+</body>
+</html>

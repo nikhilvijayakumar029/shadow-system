@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hunter Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BACKGROUND EFFECTS -->
+<div class="aura"></div>
+<div class="monarch-wings"></div>
+<canvas id="particles"></canvas>
+<canvas id="explosionCanvas"></canvas>
+<div id="lightningFlash"></div>
+
+<div class="system-container">
+
+    <h1 id="welcome">Welcome, Hunter</h1>
+
+    <div class="panel">
+        <h2>PROFILE</h2>
+        <p>Name: <span id="displayName"></span></p>
+        <p>Level: <span id="level">1</span></p>
+        <p>Rank: <span id="rank" class="rank-badge">E</span></p>
+
+        <div class="xp-bar">
+            <div id="xpFill"></div>
+        </div>
+        <p>XP: <span id="xpText"></span></p>
+    </div>
+
+    <div class="panel">
+        <h2>🏐 Jump Boost Home Training</h2>
+        <button onclick="addXP(20)">Squat Jumps (+20 XP)</button>
+        <button onclick="addXP(25)">Tuck Jumps (+25 XP)</button>
+        <button onclick="addXP(30)">Bulgarian Split Squats (+30 XP)</button>
+        <button onclick="addXP(35)">Calf Raises (+35 XP)</button>
+    </div>
+
+    <div class="panel">
+        <h2>⚔ Daily Quest</h2>
+        <p>Complete 5 workouts</p>
+        <p>Progress: <span id="dailyProgress">0</span>/5</p>
+    </div>
+
+    <div class="panel">
+        <h2>📏 Vertical Jump Tracker</h2>
+        <input type="number" id="jumpInput" placeholder="Enter jump in CM">
+        <button onclick="saveJump()">Save Jump</button>
+        <p>Best Jump: <span id="bestJump">0</span> cm</p>
+    </div>
+
+    <div class="panel">
+        <h2>⚔ Skill Tree</h2>
+        <p>Skill Points: <span id="skillPoints">0</span></p>
+
+        <button onclick="upgradeSkill('jumpPower')">Upgrade Jump Power</button>
+        <p>Jump Power: <span id="jumpPower">0</span></p>
+
+        <button onclick="upgradeSkill('explosiveness')">Upgrade Explosiveness</button>
+        <p>Explosiveness: <span id="explosiveness">0</span></p>
+    </div>
+
+</div>
+
+<div id="levelUpEffect" class="level-up">⚡ LEVEL UP ⚡</div>
+<audio id="levelSound" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
